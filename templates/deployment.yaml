@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-app
+  name: {{ .Release.Name }}-deployment
+  namespace: {{ .Values.namespace }}
 spec:
-  replicas: {{ .Values.app.replicas }}
+  replicas: {{ .Values.organic.replicas }}
   selector:
     matchLabels:
-      app: {{ .Release.Name }}-app
+      app: {{ .Values.organic.labels.app }}
   template:
     metadata:
       labels:
-        app: {{ .Release.Name }}-app
+        app: {{ .Values.organic.labels.app }}
     spec:
       containers:
-        - name: {{ .Release.Name }}-app
-          image: "{{ .Values.app.image.repository }}:{{ .Values.app.image.tag }}"
-          ports:
-            - containerPort: {{ .Values.app.containerPort }}
-          env:
-            - name: MONGO_URL
-              value: "{{ .Values.app.mongoUrl }}"
-
+      - name: {{ .Values.organic.name }}
+        image: "{{ .Values.organic.image.repository }}:{{ .Values.organic.image.tag }}"
+        ports:
+        - containerPort: {{ .Values.organic.port }}  # Change to match your app's port
+        envFrom:
+          - secretRef:
+              name: {{ .Release.Name }}-secret

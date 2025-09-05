@@ -1,24 +1,28 @@
-# ================= MongoDB =================
-mongo:
-  image: mongo:6.0
-  containerPort: 27017
-  replicas: 1
+namespace: arju
 
-# ================= Node.js App =================
-app:
+mongodb:
+  replicas: 1
+  labels:
+    app: mongodb
+  name: mongodb
+  image:
+    repository: mongo
+    tag: latest
+  port: 27017
+  service:
+    port: 27017
+  type: Opaque
+  uri: bW9uZ29kYjovL21vbmdvZGI6MjcwMTcvcmVzdG9yZW50
+
+organic:
+  replicas: 2
+  labels:
+    app: organic-ghee
+  name: organic-ghee-app
   image:
     repository: arjukumar7/organic-ghee
     tag: v2
-  containerPort: 5656
-  replicas: 1
-  mongoUrl: "mongodb://{{ .Release.Name }}-mongo:27017/restorent"
-
-# ================= Service Configuration =================
-service:
-  app:
-    type: LoadBalancer   # Change to NodePort if LoadBalancer not supported
+  port: 5656
+  service:
     port: 5656
-  mongo:
-    type: ClusterIP
-    port: 27017
-
+    type: LoadBalancer
